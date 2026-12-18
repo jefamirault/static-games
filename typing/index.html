@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed</title>
+  <meta name="description" content="A typing speed test: timed rounds of 15, 30 or 60 seconds, or a whole passage. Live words per minute, accuracy, and your best and recent results.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="typing.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Typing Speed</h1>
+  <p class="tool-lede">Type the passage as fast and as accurately as you can. The clock starts with your first key.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Round length" id="mode">
+        <button type="button" data-mode="15">15s</button>
+        <button type="button" data-mode="30">30s</button>
+        <button type="button" data-mode="60">60s</button>
+        <button type="button" data-mode="passage">Passage</button>
+      </div>
+    </div>
+
+    <dl class="live" aria-label="Live results">
+      <div><dt>WPM</dt><dd id="wpm">0</dd></div>
+      <div><dt>Accuracy</dt><dd id="accuracy">100%</dd></div>
+      <div><dt id="time-label">Time left</dt><dd id="time">0:30</dd></div>
+    </dl>
+
+    <p class="touch-note">A physical keyboard works best, but you can tap the text to type with this one.</p>
+
+    <div class="typing-box" id="box">
+      <div class="text" id="text" aria-hidden="true"></div>
+      <label class="visually-hidden" for="input">Type the passage here</label>
+      <input type="text" id="input" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text">
+    </div>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="controls">
+      <button type="button" class="btn btn--primary" id="restart">New text</button>
+    </div>
+
+    <div class="history">
+      <h2 class="history-title">Results <span class="best">Best <strong id="best">–</strong> WPM</span></h2>
+      <ol class="history-list" id="history"></ol>
+      <button type="button" class="link-button" id="clear-history">Clear results</button>
+    </div>
+  </div>
+
+  <p class="keys">Click the text and type &nbsp; <kbd>Backspace</kbd> fixes mistakes &nbsp; <kbd>Esc</kbd> new text</p>
+</div>
+
+<script src="site.js"></script>
+<script src="passages.js"></script>
+<script src="game.js"></script>
+<script src="typing.js"></script>
+</body>
+</html>
