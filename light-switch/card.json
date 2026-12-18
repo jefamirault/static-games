@@ -1,0 +1,7 @@
+{
+  "title": "Light Switch",
+  "description": "A 5×5 switch puzzle: every press flips a light and its four neighbours, and the goal is all dark. Puzzles are built by pressing a solved board, so every one can be solved, and a hint shows a press from a real solution, worked out with a little linear algebra. Best scores are kept for each difficulty.",
+  "screenshotAlt": "A Light Switch puzzle on Medium: a 5×5 grid with fourteen squares lit yellow and a hint ring on one dark square",
+  "accent": "light-switch",
+  "category": "game"
+}
