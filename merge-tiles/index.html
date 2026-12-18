@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge Tiles</title>
+  <meta name="description" content="Slide the board, merge equal tiles into their double, and build a 2048 tile. Keyboard or swipe, with one undo.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="merge-tiles.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Merge Tiles</h1>
+  <p class="tool-lede">Slide every tile at once. Two equal tiles that meet become their sum; make a 2048 tile to win. Each move adds a new tile.</p>
+
+  <div class="panel">
+    <dl class="score" aria-label="Score">
+      <div><dt>Score</dt><dd><span id="score">0</span><span class="gain" id="gain" aria-hidden="true"></span></dd></div>
+      <div><dt>Best</dt><dd id="best">0</dd></div>
+    </dl>
+
+    <div class="board" id="board" role="img" aria-label="Board">
+      <div class="slots" aria-hidden="true"></div>
+      <div class="tiles" id="tiles" aria-hidden="true"></div>
+      <div class="overlay" id="overlay" hidden>
+        <p class="overlay-title" id="overlay-title"></p>
+        <div class="overlay-actions">
+          <button type="button" class="btn" id="keep-going">Keep going</button>
+          <button type="button" class="btn" id="overlay-undo">Undo</button>
+          <button type="button" class="btn btn--primary" id="overlay-new">New game</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="controls">
+      <button type="button" class="btn" id="undo" disabled>Undo</button>
+      <button type="button" class="btn btn--primary" id="new-game">New game</button>
+    </div>
+  </div>
+
+  <p class="keys"><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to slide &nbsp; <kbd>U</kbd> undo</p>
+</div>
+
+<script src="site.js"></script>
+<script src="game.js"></script>
+<script src="merge-tiles.js"></script>
+</body>
+</html>

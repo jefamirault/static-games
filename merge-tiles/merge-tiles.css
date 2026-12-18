@@ -1,0 +1,177 @@
+.score {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+    max-width: 16em;
+    margin: 0 auto 1.25em;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.score div { margin: 0; }
+.score dt { font-size: 0.8em; color: var(--panel-muted); }
+.score dd {
+    position: relative;
+    margin: 0.1em 0 0;
+    font-size: 1.8em;
+    font-variant-numeric: tabular-nums;
+}
+#score { color: var(--green-light); }
+#best { color: var(--warn); }
+
+/* "+12" floats up from the score after a merge. */
+.gain {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    font-size: 0.55em;
+    color: var(--green-light);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gain.is-shown { animation: gain 700ms ease-out; }
+
+@keyframes gain {
+    from { opacity: 1; transform: translate(0.6em, 0); }
+    to { opacity: 0; transform: translate(0.6em, -1.4em); }
+}
+
+/* The board: 4×4 empty slots underneath, tiles positioned over them by
+   their row and column (--r, --c), so a move is just a transform change. */
+.board {
+    --gap: 8px;
+    position: relative;
+    width: min(100%, 26em);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    padding: var(--gap);
+    border-radius: 12px;
+    background: #232837;
+    touch-action: none;
+    user-select: none;
+    container-type: inline-size;
+}
+
+.slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+    height: 100%;
+}
+
+.slots span {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tiles {
+    position: absolute;
+    inset: var(--gap);
+}
+
+.tile {
+    --size: calc((100% - 3 * var(--gap)) / 4);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    height: var(--size);
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 9cqw;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transform: translate(calc(var(--c) * (100% + var(--gap))), calc(var(--r) * (100% + var(--gap))));
+    transition: transform 110ms ease-out;
+    background: var(--bg, #414a60);
+    color: var(--fg, #dfe3ec);
+}
+
+.tile[data-digits="3"] { font-size: 7.5cqw; }
+.tile[data-digits="4"] { font-size: 6cqw; }
+.tile[data-digits="5"] { font-size: 4.8cqw; }
+
+/* A cool-to-warm ramp, slate through teal, green and gold to coral and violet. */
+.tile[data-v="2"]    { --bg: #414a60; --fg: #dfe3ec; }
+.tile[data-v="4"]    { --bg: #4d5d78; --fg: #eef1f7; }
+.tile[data-v="8"]    { --bg: #3f7d8c; --fg: #fff; }
+.tile[data-v="16"]   { --bg: #3c9886; --fg: #fff; }
+.tile[data-v="32"]   { --bg: #5fae6b; --fg: #fff; }
+.tile[data-v="64"]   { --bg: #a8d98a; --fg: #1f2a1a; }
+.tile[data-v="128"]  { --bg: #d8d36a; --fg: #2a2810; }
+.tile[data-v="256"]  { --bg: #f0b35a; --fg: #2e2210; }
+.tile[data-v="512"]  { --bg: #f08a5a; --fg: #2e1a10; }
+.tile[data-v="1024"] { --bg: #ef6f7a; --fg: #2e1014; }
+.tile[data-v="2048"] { --bg: #c792ea; --fg: #24122e; box-shadow: 0 0 18px rgba(199, 146, 234, 0.55); }
+.tile.is-big         { --bg: #e8e8e8; --fg: #2c3142; }
+
+/* A tile that is sliding into a merge stays under the merged one. */
+.tile--ghost { z-index: 0; }
+.tile--merged { z-index: 2; animation: pop 160ms ease-out 100ms backwards; }
+.tile--new { animation: appear 160ms ease-out 110ms backwards; }
+
+@keyframes pop {
+    0% { scale: 0.85; }
+    50% { scale: 1.12; }
+    100% { scale: 1; }
+}
+
+@keyframes appear {
+    from { scale: 0; opacity: 0; }
+    to { scale: 1; opacity: 1; }
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding: 1em;
+    border-radius: 12px;
+    background: rgba(35, 40, 55, 0.82);
+    text-align: center;
+}
+
+.overlay[hidden] { display: none; }
+
+.overlay-title {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 1.4em;
+    color: var(--panel-ink);
+}
+
+.overlay-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6em;
+}
+
+.overlay-actions .btn[hidden] { display: none; }
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75em;
+}
+
+@media (max-width: 420px) {
+    .panel { padding: 1.1em; }
+    .board { --gap: 6px; }
+    .overlay-actions .btn { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tile { transition: none; }
+    .gain.is-shown { animation: none; }
+}
