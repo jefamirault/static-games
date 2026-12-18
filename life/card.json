@@ -1,0 +1,7 @@
+{
+  "title": "Life",
+  "description": "A sandbox for the Game of Life: draw cells with the mouse or a finger, press play and watch them grow, travel and settle. Start from a glider, a spaceship, a pulsar, a glider gun or a random soup, set the speed, step one generation at a time, and choose whether the edges wrap around.",
+  "screenshotAlt": "The Game of Life sandbox 80 generations after a random fill: scattered still lifes, blinkers and gliders on a dark grid",
+  "accent": "life",
+  "category": "game"
+}
