@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku</title>
+  <meta name="description" content="Sudoku with fresh puzzles at three difficulties, every one with a single solution. Pencil notes, undo, hints and a timer; your game resumes after a reload.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="sudoku.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Sudoku</h1>
+  <p class="tool-lede">Fill the grid so every row, column and 3&times;3 box holds 1 to 9 once. Each puzzle is new and has exactly one solution.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Difficulty of the next game" id="level">
+        <button type="button" data-level="easy">Easy</button>
+        <button type="button" data-level="medium">Medium</button>
+        <button type="button" data-level="hard">Hard</button>
+      </div>
+      <button type="button" class="btn btn--primary" id="new-game">New game</button>
+    </div>
+
+    <div class="info">
+      <span id="game-level"></span>
+      <span class="timer" id="timer" role="timer" aria-label="Time">0:00</span>
+      <span id="best"></span>
+    </div>
+
+    <div class="board" id="board" role="group" aria-label="Sudoku grid"></div>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="tools" role="group" aria-label="Tools">
+      <button type="button" class="tool" id="notes" aria-pressed="false" title="Pencil notes (N)">Notes</button>
+      <button type="button" class="tool" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button type="button" class="tool" id="redo" title="Redo (Ctrl+Y)">Redo</button>
+      <button type="button" class="tool" id="erase" title="Erase (Backspace)">Erase</button>
+      <button type="button" class="tool" id="hint" title="Reveal a cell">Hint</button>
+      <button type="button" class="tool" id="check" title="Mark wrong numbers">Check</button>
+    </div>
+
+    <div class="pad" id="pad" role="group" aria-label="Numbers"></div>
+
+    <label class="toggle"><input type="checkbox" id="show-conflicts"> Highlight conflicts</label>
+  </div>
+
+  <p class="keys">Arrows move &nbsp; <kbd>1</kbd>–<kbd>9</kbd> fill &nbsp; <kbd>Backspace</kbd> or <kbd>0</kbd> clear &nbsp; <kbd>N</kbd> notes &nbsp; <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd> undo, redo</p>
+</div>
+
+<script src="site.js"></script>
+<script src="game.js"></script>
+<script src="sudoku.js"></script>
+</body>
+</html>
