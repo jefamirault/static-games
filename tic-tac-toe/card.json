@@ -1,0 +1,7 @@
+{
+  "title": "Tic-Tac-Toe",
+  "description": "Play the computer on Easy, Medium or Hard (it never loses), or pass the screen to a friend. Who goes first alternates every game, and the score is kept between visits.",
+  "screenshotAlt": "A Tic-Tac-Toe game in progress against the computer on Hard, with the score 2 to 5 and 7 draws",
+  "accent": "tic-tac-toe",
+  "category": "game"
+}

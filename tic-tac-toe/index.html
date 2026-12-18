@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe</title>
+  <meta name="description" content="Tic-Tac-Toe against the computer (easy, medium or unbeatable) or a friend on the same screen.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="tic-tac-toe.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Tic-Tac-Toe</h1>
+  <p class="tool-lede">Three in a row wins. Play the computer, or pass the screen to a friend. Who goes first alternates every game.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Opponent" id="mode">
+        <button type="button" data-mode="computer">vs Computer</button>
+        <button type="button" data-mode="friend">2 Players</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Difficulty" id="level">
+        <button type="button" data-level="easy">Easy</button>
+        <button type="button" data-level="medium">Medium</button>
+        <button type="button" data-level="hard">Hard</button>
+      </div>
+    </div>
+
+    <dl class="score" aria-label="Score">
+      <div class="score-x"><dt id="label-x">You (X)</dt><dd id="score-x">0</dd></div>
+      <div class="score-draw"><dt>Draws</dt><dd id="score-draw">0</dd></div>
+      <div class="score-o"><dt id="label-o">Computer (O)</dt><dd id="score-o">0</dd></div>
+    </dl>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="board" id="board" role="group" aria-label="Board"></div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="reset-score">Reset score</button>
+      <button type="button" class="btn btn--primary" id="new-game">New game</button>
+    </div>
+  </div>
+
+  <p class="keys">Click a square, or use <kbd>1</kbd>–<kbd>9</kbd> (laid out like a phone keypad) &nbsp; <kbd>N</kbd> new game</p>
+</div>
+
+<script src="site.js"></script>
+<script src="game.js"></script>
+<script src="tic-tac-toe.js"></script>
+</body>
+</html>

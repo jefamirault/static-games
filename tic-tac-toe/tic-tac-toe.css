@@ -1,0 +1,124 @@
+:root {
+    --x: #8fc7ff;
+    --o: #f0b35a;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75em;
+}
+
+.options .segmented[hidden] { display: none; }
+
+.score {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1em;
+    margin: 1.5em 0 0;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.score div { margin: 0; }
+.score dt { font-size: 0.8em; color: var(--panel-muted); }
+.score dd { margin: 0.1em 0 0; font-size: 1.8em; font-variant-numeric: tabular-nums; }
+.score-x dd { color: var(--x); }
+.score-o dd { color: var(--o); }
+.score-draw dd { color: var(--panel-muted); }
+
+.status {
+    text-align: center;
+    font-family: var(--mono);
+    min-height: 1.5em;
+    margin: 1em 0;
+}
+
+.status .mark-x { color: var(--x); }
+.status .mark-o { color: var(--o); }
+
+/* The grid lines are the gaps between cells showing the lighter
+   background through, so there's no outer border, like a board drawn on
+   paper. */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: min(100%, 22em);
+    aspect-ratio: 1;
+    margin: 0 auto 1.5em;
+    background: var(--panel-muted);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cell {
+    position: relative;
+    border: 0;
+    padding: 0;
+    background: var(--panel);
+    color: var(--panel-ink);
+    cursor: pointer;
+}
+
+.cell:disabled { cursor: default; }
+
+.cell:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: -6px;
+}
+
+/* Hover preview of the mark you'd place. */
+.board[data-turn="X"] .cell:not(:disabled):hover::after,
+.board[data-turn="O"] .cell:not(:disabled):hover::after {
+    content: attr(data-preview);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: clamp(2.5rem, 13vw, 4.5rem);
+    opacity: 0.18;
+}
+
+.cell svg {
+    position: absolute;
+    inset: 18%;
+    width: 64%;
+    height: 64%;
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.cell--x svg { stroke: var(--x); }
+.cell--o svg { stroke: var(--o); }
+
+/* Marks draw themselves in: the stroke length is normalized to 100 by
+   pathLength, so one animation fits both shapes. */
+.cell svg * {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: draw 220ms ease-out forwards;
+}
+
+.cell svg line + line { animation-delay: 120ms; }
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.board.is-over .cell:not(.is-win) svg { opacity: 0.3; }
+.cell.is-win { background: var(--panel-raised); }
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cell svg * { stroke-dashoffset: 0; }
+}
