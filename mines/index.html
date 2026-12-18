@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mines</title>
+  <meta name="description" content="Clear the minefield using the numbers as clues. Three levels, a safe first click, flags, chording and best times.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="mines.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Mines</h1>
+  <p class="tool-lede">Open every square that isn't a mine. A number tells you how many mines touch that square. Your first click is always safe.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Level" id="level">
+        <button type="button" data-level="beginner">Beginner</button>
+        <button type="button" data-level="intermediate">Intermediate</button>
+        <button type="button" data-level="expert">Expert</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Tap to" id="tool">
+        <button type="button" data-flag="false">Reveal</button>
+        <button type="button" data-flag="true">Flag</button>
+      </div>
+    </div>
+
+    <dl class="stats" aria-label="Game">
+      <div><dt>Mines left</dt><dd id="left">10</dd></div>
+      <div><dt>Time</dt><dd id="time">0</dd></div>
+      <div><dt>Best</dt><dd id="best">–</dd></div>
+    </dl>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="board-wrap">
+      <div class="board" id="board" role="group"></div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn--primary" id="new-game">New game</button>
+    </div>
+  </div>
+
+  <p class="keys">Click to open, right-click to flag; click a number whose flags are all placed to open the rest. <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> move, <kbd>Space</kbd> open, <kbd>F</kbd> flag, <kbd>N</kbd> new game</p>
+</div>
+
+<script src="site.js"></script>
+<script src="game.js"></script>
+<script src="mines.js"></script>
+</body>
+</html>
