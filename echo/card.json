@@ -1,0 +1,7 @@
+{
+  "title": "Echo",
+  "description": "Watch four pads light up, then play the sequence back. It grows by one step every round and speeds up as you go. Turn on strict mode for one-mistake-and-out. Each pad has its own tone, colour, place and symbol, so it plays fine with the sound off or without telling colours apart.",
+  "screenshotAlt": "The Echo game during playback: four pads in a diamond, the right-hand triangle pad lit blue, score 7 and a best of 14",
+  "accent": "echo",
+  "category": "game"
+}
