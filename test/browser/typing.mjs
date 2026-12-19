@@ -20,6 +20,7 @@ export default async function (t) {
   await t.ev(`document.activeElement.blur()`);
   await t.key(p[0], { shift: p[0] !== p[0].toLowerCase() });
   t.check('first key lands in the box', await t.ev(`document.activeElement.id`) === 'input' && await t.ev(`document.getElementById('input').value`) === p[0]);
+  t.check('passage clock still 0:00 right after the first key', (await text(t, 'time')) === '0:00', await text(t, 'time'));
   const wrongChar = p[1] === 'x' ? 'q' : 'x';
   await t.key(wrongChar);
   t.check('a wrong character is marked', await t.ev(`document.getElementById('text').children[1].classList.contains('is-bad')`));
@@ -66,5 +67,11 @@ export default async function (t) {
     await t.viewport(w, 800, { mobile: true });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    // fitsWidth() compares with innerWidth, which mobile emulation can widen
+    // to fit overflowing content: check the real width too.
+    if (w === 320) {
+      const sw = await t.ev('document.documentElement.scrollWidth');
+      t.check('no horizontal overflow at 320px', sw <= 320, sw);
+    }
   }
 }

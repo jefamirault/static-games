@@ -44,11 +44,6 @@
 
   function seconds() { return mode === 'passage' ? 0 : Number(mode); }
 
-  function formatTime(ms) {
-    const s = Math.max(0, Math.ceil(ms / 1000 - 1e-9));
-    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  }
-
   // ── Drawing ────────────────────────────────────────────────────────────
   function buildSpans() {
     textEl.replaceChildren();
@@ -88,10 +83,10 @@
     $('accuracy').textContent = s.accuracy + '%';
     if (mode === 'passage') {
       $('time-label').textContent = 'Time';
-      $('time').textContent = formatTime(round.ms);
+      $('time').textContent = T.clock(round.ms, false);
     } else {
       $('time-label').textContent = 'Time left';
-      $('time').textContent = formatTime(seconds() * 1000 - round.ms);
+      $('time').textContent = T.clock(seconds() * 1000 - round.ms, true);
     }
   }
 
@@ -207,7 +202,7 @@
     if (e.key === 'Escape') { e.preventDefault(); newRound(); return; }
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].indexOf(e.key) >= 0) e.preventDefault();
     if (e.key === 'Enter') e.preventDefault();
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'z' || e.key === 'y')) e.preventDefault();
+    if ((e.ctrlKey || e.metaKey) && ['a', 'z', 'y'].indexOf(e.key.toLowerCase()) >= 0) e.preventDefault();
   });
   ['paste', 'drop', 'cut'].forEach(function (type) {
     input.addEventListener(type, function (e) { e.preventDefault(); });

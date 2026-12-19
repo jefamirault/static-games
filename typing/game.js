@@ -92,7 +92,16 @@
     return text;
   }
 
-  const api = { normalize: normalize, compare: compare, countInput: countInput, stats: stats, buildText: buildText };
+  // m:ss for the clock. A countdown rounds up, so it reads 0:00 only when
+  // time is really up; a count-up rounds down, so it reads 0:00 until a
+  // whole second has passed.
+  function clock(ms, countdown) {
+    ms = Math.max(0, ms);
+    const s = countdown ? Math.ceil(ms / 1000 - 1e-9) : Math.floor(ms / 1000);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  const api = { clock: clock, normalize: normalize, compare: compare, countInput: countInput, stats: stats, buildText: buildText };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Typing = api;
 })(this);

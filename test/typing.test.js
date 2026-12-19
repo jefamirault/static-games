@@ -88,3 +88,16 @@ test('buildText: one passage, or enough joined passages for a timed round', () =
   const huge = T.buildText(PASSAGES, 20000, random);
   assert.ok(huge.length >= 20000, 'reuses passages once all are used');
 });
+
+test('clock: countdowns round up, the passage count-up rounds down', () => {
+  assert.equal(T.clock(0, false), '0:00');
+  assert.equal(T.clock(0.1, false), '0:00', 'the first keystroke does not jump to 0:01');
+  assert.equal(T.clock(999, false), '0:00');
+  assert.equal(T.clock(1000, false), '0:01');
+  assert.equal(T.clock(61500, false), '1:01');
+  assert.equal(T.clock(30000, true), '0:30');
+  assert.equal(T.clock(29999.9, true), '0:30');
+  assert.equal(T.clock(100, true), '0:01', 'not 0:00 until time is up');
+  assert.equal(T.clock(0, true), '0:00');
+  assert.equal(T.clock(-5, true), '0:00');
+});
