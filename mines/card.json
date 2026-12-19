@@ -1,0 +1,7 @@
+{
+  "title": "Mines",
+  "description": "Clear the minefield using the numbers as clues: each one counts the mines touching that square. Beginner, Intermediate and Expert boards, a first click that always opens an area, flags by right-click, long press or the Flag tool, and chording on numbers.\n\nPlays by keyboard too, and keeps your best time for each level.",
+  "screenshotAlt": "An Intermediate Mines board mid-game: an opened area of colored numbers with orange flags on the mines along its edge",
+  "accent": "mines",
+  "category": "game"
+}

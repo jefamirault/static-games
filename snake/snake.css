@@ -1,0 +1,117 @@
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75em;
+}
+
+.score {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+    max-width: 16em;
+    margin: 1.25em auto 1em;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.score div { margin: 0; }
+.score dt { font-size: 0.8em; color: var(--panel-muted); }
+.score dd { margin: 0.1em 0 0; font-size: 1.8em; font-variant-numeric: tabular-nums; }
+#score { color: var(--green-light); }
+#best { color: var(--warn); }
+
+/* The canvas is square and as wide as the panel allows; snake.js sizes its
+   backing store to the rendered size times devicePixelRatio. */
+.arena {
+    position: relative;
+    width: min(100%, 26em);
+    margin: 0 auto;
+}
+
+#board {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: #232837;
+    touch-action: none;
+    cursor: pointer;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 1.5em;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 1.05em;
+    line-height: 1.5;
+    white-space: pre-line;
+    color: var(--panel-ink);
+    background: rgba(35, 40, 55, 0.72);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.overlay[hidden] { display: none; }
+
+/* On-screen direction pad: a plus shape of four round buttons. */
+.pad {
+    display: grid;
+    grid-template-columns: repeat(3, 3.4em);
+    grid-template-rows: repeat(3, 3.4em);
+    grid-template-areas: ". up ." "left . right" ". down .";
+    justify-content: center;
+    gap: 0.2em;
+    margin: 0 auto 1.25em;
+}
+
+.pad-up { grid-area: up; }
+.pad-left { grid-area: left; }
+.pad-right { grid-area: right; }
+.pad-down { grid-area: down; }
+
+.pad-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    background: var(--panel-raised);
+    color: var(--panel-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pad-btn:active { background: #4a5168; }
+
+.pad-btn:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 2px;
+}
+
+.pad-btn svg {
+    width: 1.4em;
+    height: 1.4em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75em;
+}
+
+@media (max-width: 420px) {
+    .panel { padding: 1.1em; }
+}

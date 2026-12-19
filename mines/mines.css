@@ -1,0 +1,134 @@
+/* Expert is 30 columns wide: a slightly wider page lets it fit on a laptop
+   without scrolling. */
+.tool-page { max-width: 50em; }
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75em;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    max-width: 24em;
+    margin: 1.25em auto 0;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.stats div { margin: 0; }
+.stats dt { font-size: 0.8em; color: var(--panel-muted); }
+.stats dd { margin: 0.1em 0 0; font-size: 1.6em; font-variant-numeric: tabular-nums; }
+#left { color: var(--warn); }
+#time { color: var(--green-light); }
+#best { color: var(--panel-ink); }
+
+.status { margin: 0.75em 0; }
+
+/* The board scrolls sideways inside the panel when it's wider than the
+   screen (Intermediate and Expert on a phone); the page itself never does. */
+.board-wrap {
+    overflow-x: auto;
+    padding: 2px;
+    margin-bottom: 1.25em;
+}
+
+.board {
+    --cols: 9;
+    --cell: 2.1rem;
+    --min-cell: 1.45rem;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 2px;
+    width: calc(var(--cols) * var(--cell));
+    max-width: 100%;
+    min-width: calc(var(--cols) * var(--min-cell));
+    margin: 0 auto;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.cell {
+    position: relative;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: #464d66;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    color: var(--panel-ink);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cell:hover:not(.is-open) { background: #525a75; }
+
+.cell:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: -2px;
+    z-index: 1;
+}
+
+.cell.is-open {
+    background: #232837;
+    box-shadow: none;
+    cursor: default;
+}
+
+.cell.is-open[data-n]:not([data-n="0"]) { cursor: pointer; }
+
+.cell[data-n="1"] { color: #8fc7ff; }
+.cell[data-n="2"] { color: #a8d98a; }
+.cell[data-n="3"] { color: #ef7a7a; }
+.cell[data-n="4"] { color: #c792ea; }
+.cell[data-n="5"] { color: #f0b35a; }
+.cell[data-n="6"] { color: #7fd6d0; }
+.cell[data-n="7"] { color: #e8e8e8; }
+.cell[data-n="8"] { color: #9aa0ae; }
+
+.cell svg {
+    position: absolute;
+    inset: 18%;
+    width: 64%;
+    height: 64%;
+}
+
+.flag-icon path { fill: var(--warn); }
+.flag-icon line { stroke: var(--panel-ink); stroke-width: 2; stroke-linecap: round; }
+.mine-icon circle { fill: var(--panel-ink); }
+.mine-icon line { stroke: var(--panel-ink); stroke-width: 2.2; stroke-linecap: round; }
+
+.cell.is-exploded { background: #8c3a44; }
+.cell.is-wrong::after {
+    content: "";
+    position: absolute;
+    inset: 20%;
+    background:
+        linear-gradient(45deg, transparent 45%, var(--danger) 45%, var(--danger) 55%, transparent 55%),
+        linear-gradient(-45deg, transparent 45%, var(--danger) 45%, var(--danger) 55%, transparent 55%);
+}
+
+.board.is-won .cell:not(.is-open) { background: #3b5a3a; }
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75em;
+}
+
+@media (max-width: 420px) {
+    .panel { padding: 1.1em 0.9em; }
+    .options .segmented button { padding: 0.45em 0.7em; }
+    .stats dd { font-size: 1.3em; }
+}

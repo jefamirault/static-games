@@ -1,0 +1,7 @@
+{
+  "title": "Reaction Time",
+  "description": "Wait for the screen to turn green, then click, tap or press Space as fast as you can. Go early and the try doesn't count.\n\nFive tries make a round, with your average and best, and a histogram of every try you've made keeps your history between visits.",
+  "screenshotAlt": "The Reaction Time tester three tries into a round, showing the last time in milliseconds, with the round's times, averages and a histogram of past tries",
+  "accent": "reaction",
+  "category": "game"
+}
