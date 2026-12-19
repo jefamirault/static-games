@@ -1,0 +1,7 @@
+{
+  "title": "Sliding Fifteen",
+  "description": "The classic 4×4 sliding tile puzzle, or the quicker 3×3 Eight. Slide tiles by click, tap or arrow keys, one at a time or a whole row at once. Every shuffle is checked with the parity rule so it can always be solved, and your best moves and time are kept for each size.",
+  "screenshotAlt": "A shuffled 4×4 sliding tile puzzle a few moves in, with the move counter, a running clock and the best result",
+  "accent": "fifteen",
+  "category": "game"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Code Breaker",
+  "description": "Crack a hidden code of colored pegs in ten guesses, reading the clues each guess earns: right color in the right place, or right color in the wrong place. Choose 4 pegs from 6 colors or 5 from 8, with or without repeats. Every color carries a number too, so it plays the same without color vision, and it works by keyboard.",
+  "screenshotAlt": "A Code Breaker game in progress: four guesses of numbered colored pegs with their clue pins, and a fifth guess being entered",
+  "accent": "code-breaker",
+  "category": "game"
+}
