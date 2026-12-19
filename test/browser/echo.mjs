@@ -73,10 +73,61 @@ export default async function (t) {
   await t.key(String(seq[0] + 1));
   t.check('plays with sound off', (await text(t, 'score')) === '1');
 
+  // Restart while a pad is lit: nothing stays lit into the new game.
+  await t.click('#start');
+  for (let i = 0; i < 100 && !(await t.ev(`!!document.querySelector('.pad.is-lit')`)); i++) await t.sleep(10);
+  t.check('a pad is lit during playback', await t.ev(`!!document.querySelector('.pad.is-lit')`));
+  await t.click('#start');
+  t.check('Restart clears the lit pad', await t.ev(`!document.querySelector('.pad.is-lit, .pad.is-wrong')`));
+
+  // A press dragged off the pad (no click) mustn't swallow the next
+  // keyboard activation.
+  const box = await t.ev(`(() => { const r = document.querySelector('.pad--0').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+  await t.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: box[0], y: box[1], button: 'left', buttons: 1, clickCount: 1 });
+  await t.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5, button: 'left', buttons: 1 });
+  await t.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 5, y: 5, button: 'left', buttons: 0, clickCount: 1 });
+  seq = await watch(t);
+  // Activate the same pad by keyboard. Right or wrong, the press must
+  // count: the turn moves on (to the next round, or a replay).
+  await t.ev(`document.querySelector('.pad--0').focus()`);
+  await t.key('Enter');
+  const after = await t.ev(`document.getElementById('panel').dataset.phase`);
+  const said = await text(t, 'status');
+  t.check('Enter on a focused pad works after a drag-off', after === 'show' && (seq[0] === 0 ? said.startsWith('Round 1') : said.startsWith('Not quite')), `${seq} / ${after} / ${said}`);
+
+  // Audio the browser refuses: no unhandled rejection, and every gesture
+  // tries to resume the suspended context again.
+  const { result } = await t.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.__resumes = 0;
+    window.AudioContext = class {
+      constructor() { this.state = 'suspended'; this.currentTime = 0; this.destination = {}; }
+      resume() { window.__resumes++; return Promise.reject(new Error('Audio refused')); }
+      createOscillator() { return { type: '', frequency: { value: 0 }, connect: (n) => n, start() {}, stop() {} }; }
+      createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (n) => n }; }
+    };` });
+  await t.ev(`localStorage.removeItem('echo:settings')`);
+  await t.go(t.url());
+  await t.click('#start');
+  await t.sleep(100);
+  const r1 = await t.ev('window.__resumes');
+  await t.click('#sound');
+  await t.click('#sound');
+  await t.sleep(100);
+  const r2 = await t.ev('window.__resumes');
+  t.check('a suspended AudioContext is resumed on each gesture', r1 === 1 && r2 === 2, `${r1}, ${r2}`);
+  t.check('a refused resume() is not an unhandled error', t.errors.length === 0, t.errors.join(' | '));
+  await t.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: result.identifier });
+
   t.check('home link set from site.js', await t.ev(`document.querySelector('a[data-home]').getAttribute('href')`) !== '/');
   for (const w of [320, 390]) {
     await t.viewport(w, 800, { mobile: true });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    // fitsWidth() compares with innerWidth, which mobile emulation can widen
+    // to fit overflowing content: check the real width too.
+    if (w === 320) {
+      const sw = await t.ev('document.documentElement.scrollWidth');
+      t.check('no horizontal overflow at 320px', sw <= 320, sw);
+    }
   }
 }

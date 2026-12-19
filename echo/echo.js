@@ -46,12 +46,18 @@
 
   // ── Sound ──────────────────────────────────────────────────────────────
   let audio = null;
+  // Create the AudioContext on the first gesture, and resume it on every
+  // later one if the browser has suspended it (a backgrounded tab, an
+  // earlier refusal). resume() returns a promise: a refusal is swallowed,
+  // since the game plays fine without sound.
   function primeAudio() {
-    if (!settings.sound || audio) return;
+    if (!settings.sound) return;
     try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audio = new Ctx();
-      if (audio && audio.state === 'suspended') audio.resume();
+      if (!audio) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audio = new Ctx();
+      }
+      if (audio && audio.state === 'suspended') Promise.resolve(audio.resume()).catch(function () {});
     } catch (e) { audio = null; }
   }
 
@@ -74,10 +80,16 @@
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────
+  // One timer per pad (and one for the buzz), so a new flash of the same
+  // pad isn't cut short by the old one's timer, and Restart can cancel them.
+  const flashTimers = [0, 0, 0, 0];
+  let buzzTimer = 0;
+
   function flash(pad, ms) {
+    clearTimeout(flashTimers[pad]);
     pads[pad].classList.add('is-lit');
     tone(TONES[pad], ms);
-    setTimeout(function () { pads[pad].classList.remove('is-lit'); }, ms);
+    flashTimers[pad] = setTimeout(function () { pads[pad].classList.remove('is-lit'); }, ms);
   }
 
   function mode() { return game.strict ? 'strict' : 'normal'; }
@@ -121,8 +133,16 @@
     setTimeout(next, delay);
   }
 
+  function clearEffects() {
+    flashTimers.forEach(clearTimeout);
+    clearTimeout(buzzTimer);
+    pads.forEach(function (p) { p.classList.remove('is-lit', 'is-wrong'); });
+    $('pads').classList.remove('is-wrong');
+  }
+
   function start() {
     primeAudio();
+    clearEffects();
     game = E.start(settings.strict);
     play(500);
   }
@@ -156,27 +176,29 @@
   }
 
   function buzz(pad) {
+    clearTimeout(buzzTimer);
     pads[pad].classList.add('is-wrong');
     $('pads').classList.add('is-wrong');
     tone(110, 450, 'sawtooth');
-    setTimeout(function () {
-      pads[pad].classList.remove('is-wrong');
+    buzzTimer = setTimeout(function () {
+      pads.forEach(function (p) { p.classList.remove('is-wrong'); });
       $('pads').classList.remove('is-wrong');
     }, 450);
   }
 
   // ── Controls ───────────────────────────────────────────────────────────
-  // pointerdown answers faster than click on touch screens; click covers
-  // keyboard activation (Space/Enter on a focused pad).
+  // pointerdown answers faster than click on touch screens. A click with
+  // detail 0 is keyboard activation (Space/Enter on a focused pad) or a
+  // scripted .click(); pointer clicks (detail >= 1) were already handled on
+  // pointerdown. Keying off the event itself means a press dragged off the
+  // pad (no click at all) can't leave any state behind.
   pads.forEach(function (p, i) {
-    let viaPointer = false;
     p.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
-      viaPointer = true;
       pressPad(i);
     });
-    p.addEventListener('click', function () {
-      if (viaPointer) { viaPointer = false; return; }
+    p.addEventListener('click', function (e) {
+      if (e.detail !== 0) return;
       pressPad(i);
     });
   });
