@@ -96,7 +96,12 @@ export default async function (t) {
   t.check('home link set from site.js', await t.ev(`document.querySelector('a[data-home]').getAttribute('href')`) !== '/');
   for (const w of [320, 390]) {
     await t.viewport(w, 800, { mobile: true });
+    await t.ev(`localStorage.setItem('fifteen', JSON.stringify({ size: 4, best: { 4: { moves: 12345, ms: 35999000 } } }))`);
     await t.go(t.url());
-    t.check(`fits ${w}px`, await t.fitsWidth());
+    for (const k of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) await t.key(k);
+    // Compare with w itself: under mobile emulation Chrome widens
+    // innerWidth to fit overflow, so scrollWidth <= innerWidth always holds.
+    const sw = await t.ev(`Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)`);
+    t.check(`fits ${w}px with 4×4 and long best times`, await t.fitsWidth() && sw <= w, `scrollWidth ${sw}`);
   }
 }

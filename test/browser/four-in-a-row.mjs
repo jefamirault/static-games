@@ -79,7 +79,17 @@ export default async function (t) {
   t.check('home link set from site.js', await t.ev(`document.querySelector('a[data-home]').getAttribute('href')`) !== '/');
   for (const w of [320, 390]) {
     await t.viewport(w, 800, { mobile: true });
+    await t.ev(`localStorage.setItem('four-in-a-row', JSON.stringify({ mode: 'friend', level: 'hard', score: { X: 1234, O: 5678, draw: 910 } }))`);
     await t.go(t.url());
-    t.check(`fits ${w}px`, await t.fitsWidth());
+    // Three passes left to right: 21 discs in alternating colors, which
+    // makes no four in any direction (a diagonal would need a 4th row).
+    for (let round = 0; round < 3; round++) {
+      for (const c of ['1', '2', '3', '4', '5', '6', '7']) await t.key(c);
+    }
+    t.check(`${w}px: 21 discs, game still on`, await t.ev(`document.querySelectorAll('.disc').length`) === 21 && !(await t.ev(over)));
+    // Compare with w itself: under mobile emulation Chrome widens
+    // innerWidth to fit overflow, so scrollWidth <= innerWidth always holds.
+    const sw = await t.ev(`Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)`);
+    t.check(`fits ${w}px with 21 discs and 4-digit scores`, await t.fitsWidth() && sw <= w, `scrollWidth ${sw}`);
   }
 }

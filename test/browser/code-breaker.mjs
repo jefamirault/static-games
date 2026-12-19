@@ -72,7 +72,16 @@ export default async function (t) {
   t.check('home link set from site.js', await t.ev(`document.querySelector('a[data-home]').getAttribute('href')`) !== '/');
   for (const w of [320, 390]) {
     await t.viewport(w, 800, { mobile: true });
+    await t.ev(`localStorage.setItem('code-breaker', JSON.stringify({ variant: 'big', repeats: true, stats: { played: 1234, won: 1000, best: 10 } }))`);
     await t.go(t.url());
-    t.check(`fits ${w}px`, await t.fitsWidth());
+    for (let g = 0; g < 10; g++) {
+      for (const k of ['8', '8', '8', '8', '7']) await t.key(k);
+      await t.key('Enter');
+    }
+    t.check(`${w}px: game over after 10 guesses`, await t.ev(`!document.querySelector('.guess.is-current') && document.querySelectorAll('.guess .peg[data-color]').length === 50`));
+    // Compare with w itself: under mobile emulation Chrome widens
+    // innerWidth to fit overflow, so scrollWidth <= innerWidth always holds.
+    const sw = await t.ev(`Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)`);
+    t.check(`fits ${w}px with 5 pegs, 8 colors, 10 guesses`, await t.fitsWidth() && sw <= w, `scrollWidth ${sw}`);
   }
 }
