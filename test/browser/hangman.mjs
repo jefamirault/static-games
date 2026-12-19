@@ -24,6 +24,12 @@ export default async function (t) {
   t.check('wins and streak count', (await ev(t, 'wins')) === '1' && (await ev(t, 'streak')) === '1');
   t.check('letters locked after the game', await t.ev(`[...document.querySelectorAll('.letter')].every((b) => b.disabled)`));
 
+  // Enter on the focused home link is the link's, not "next word".
+  await t.ev(`(() => { const a = document.querySelector('a[data-home]'); a.setAttribute('href', '#home'); a.focus(); })()`);
+  await t.key('Enter');
+  t.check('Enter on the home link follows it, keeps the word', (await word(t)) === w1 && await t.ev('location.hash') === '#home');
+  await t.ev('document.activeElement.blur()');
+
   // Enter moves on; lose by clicking wrong letters.
   await t.key('Enter');
   const w2 = await word(t);
@@ -59,5 +65,11 @@ export default async function (t) {
     await t.viewport(w, 800, { mobile: true });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    // fitsWidth() compares with innerWidth, which mobile emulation can widen
+    // to fit overflowing content: check the real width too.
+    if (w === 320) {
+      const sw = await t.ev('document.documentElement.scrollWidth');
+      t.check('no horizontal overflow at 320px', sw <= 320, sw);
+    }
   }
 }

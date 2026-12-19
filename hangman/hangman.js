@@ -198,9 +198,9 @@
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     if (e.key === 'Enter') {
-      // Enter on a focused button presses that button; elsewhere it moves on
-      // once the game is over.
-      if (e.target.closest && e.target.closest('button')) return;
+      // Enter on a focused button or link activates it; elsewhere it moves
+      // on once the game is over.
+      if (e.target.closest && e.target.closest('button, a')) return;
       if (H.status(game) !== 'playing') { e.preventDefault(); nextWord(); }
       return;
     }
