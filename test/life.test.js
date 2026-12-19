@@ -103,3 +103,27 @@ test('place clips at the edges unless wrapping', () => {
   assert.equal(L.population(c), 2);
   assert.equal(L.population(L.place(L.create(W, H), W, H, ['OOO'], 0, 0, true)), 3);
 });
+
+test('due: frame pacing keeps full speed when frames come a hair early', () => {
+  // 60 steps a second (16.67 ms) on a display whose frames come every
+  // 16.60 ms: resetting to `now` would step only every other frame.
+  const interval = 1000 / 60;
+  let last = 0, steps = 0;
+  for (let f = 1; f <= 600; f++) {
+    const next = L.due(last, f * 16.6, interval);
+    if (next !== null) { last = next; steps++; }
+  }
+  assert.ok(steps >= 590, `${steps} steps in 600 frames`);
+  // Never more than one step owed: after a long pause it steps once, then
+  // waits for the next interval.
+  const back = L.due(0, 5005, interval);
+  assert.ok(back !== null && 5005 - back < interval);
+  assert.equal(L.due(back, 5006, interval), null);
+  // Slow speeds: 2 a second at 60 fps steps every 30 frames.
+  last = 0; steps = 0;
+  for (let f = 1; f <= 600; f++) {
+    const next = L.due(last, f * (1000 / 60), 500);
+    if (next !== null) { last = next; steps++; }
+  }
+  assert.ok(steps >= 19 && steps <= 20, `${steps}`);
+});

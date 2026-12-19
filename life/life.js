@@ -10,8 +10,8 @@
 // between pointer events are joined with a line so fast drags leave no gaps.
 //
 // Running: requestAnimationFrame, stepping whenever 1/speed seconds have
-// passed (at most once a frame). Saved in localStorage: life:settings
-// (speed, wrap).
+// passed: at most once a frame, keeping the leftover fraction (see due()
+// in game.js). Saved in localStorage: life:settings (speed, wrap).
 (function () {
   const L = window.Life;
   const $ = function (id) { return document.getElementById(id); };
@@ -117,8 +117,9 @@
 
   function frame(now) {
     resize();
-    if (running && now - lastStep >= 1000 / speed) {
-      lastStep = now;
+    const next = running ? L.due(lastStep, now, 1000 / speed) : null;
+    if (next !== null) {
+      lastStep = next;
       stepOnce();
     }
     draw();

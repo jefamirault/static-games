@@ -131,7 +131,20 @@
     return out;
   }
 
-  const api = { create: create, neighbors: neighbors, step: step, population: population,
+  // Frame pacing for the page's requestAnimationFrame loop: given the time
+  // of the last step, now, and the step interval (ms), returns the new "last
+  // step" time if a step is due, or null. It keeps the fraction of an
+  // interval left over, so frames that come a hair early (16.60 ms frames
+  // at 60 steps a second, 16.67 ms) don't skip every other step; and it
+  // never owes more than one step, so a tab coming back from the
+  // background doesn't burst.
+  function due(last, now, interval) {
+    const elapsed = now - last;
+    if (elapsed < interval) return null;
+    return now - Math.min(elapsed % interval, interval);
+  }
+
+  const api = { due: due, create: create, neighbors: neighbors, step: step, population: population,
                 PATTERNS: PATTERNS, place: place, randomFill: randomFill };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Life = api;

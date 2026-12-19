@@ -73,6 +73,12 @@ export default async function (t) {
     await t.viewport(w, 800, { mobile: true, scale: 2 });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    // fitsWidth() compares with innerWidth, which mobile emulation can widen
+    // to fit overflowing content: check the real width too.
+    if (w === 320) {
+      const sw = await t.ev('document.documentElement.scrollWidth');
+      t.check('no horizontal overflow at 320px', sw <= 320, sw);
+    }
     t.check(`crisp at 2x on ${w}px`, await t.ev(`document.getElementById('world').width`) === Math.round(2 * await t.ev(`document.getElementById('world').clientWidth`)));
   }
 }
