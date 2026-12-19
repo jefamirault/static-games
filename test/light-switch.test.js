@@ -101,3 +101,28 @@ test('a hint is always one step of a real solution', () => {
     }
   }
 });
+
+test('puzzle() meets each level\'s minimum, and Hard is clearly harder than Medium', () => {
+  const random = seeded(6);
+  const avg = {};
+  for (const level of Object.keys(L.LEVELS)) {
+    let sum = 0;
+    for (let k = 0; k < 300; k++) {
+      const p = L.puzzle(5, level, random);
+      const solution = L.solve(p.board, 5);
+      assert.equal(p.par, solution.length);
+      assert.ok(p.par >= L.MIN_PAR[level], `${level} par ${p.par}`);
+      assert.equal(p.presses.length, L.LEVELS[level]);
+      assert.ok(L.isDark(L.pressAll(p.board, solution, 5)));
+      sum += p.par;
+    }
+    avg[level] = sum / 300;
+  }
+  assert.ok(avg.hard >= avg.medium + 3, JSON.stringify(avg));
+  assert.ok(avg.medium > avg.easy, JSON.stringify(avg));
+});
+
+test('generate refuses zero presses instead of looping forever', () => {
+  assert.throws(() => L.generate(5, 0), RangeError);
+  assert.throws(() => L.generate(5, -1), RangeError);
+});

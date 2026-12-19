@@ -71,6 +71,13 @@ export default async function (t) {
   await t.ev(`document.querySelector('[data-level=medium]').click()`);
   t.check('best persists', await t.ev(text('best')) === String(par));
 
+  // Review item 4: one light left reads "1 light". Press the cells that
+  // turn the current board into just the centre lit (solvable on 5×5).
+  await t.key('n');
+  const toCentre = await t.ev(`LightSwitch.solve(${board}.map((v, i) => i === 12 ? v ^ 1 : v), 5)`);
+  for (const i of toCentre) await t.click(`.light:nth-child(${i + 1})`);
+  t.check('one light left: singular', await t.ev(status) === '1 light still on.', await t.ev(status));
+
   t.check('home link set from site.js', await t.ev(`document.querySelector('a[data-home]').getAttribute('href')`) !== '/');
   for (const w of [320, 390]) {
     await t.viewport(w, 800, { mobile: true });

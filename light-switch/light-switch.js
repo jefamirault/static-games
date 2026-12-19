@@ -1,7 +1,8 @@
 // Light Switch page: wires the grid to the rules in lights.js.
 //
-// Puzzles come from lights.js's generate(): distinct random presses on a
-// dark board, so each is solvable. "Fewest possible" and the hint both come
+// Puzzles come from lights.js's puzzle(): distinct random presses on a
+// dark board, so each is solvable, redrawn until the fewest presses that
+// solve it reach the level's minimum. "Fewest possible" and the hint both come
 // from solve(), which works out the smallest set of presses from the current
 // board (Gaussian elimination over GF(2)); the hint marks one cell of it. A
 // puzzle solved after taking a hint doesn't count towards the best score.
@@ -96,7 +97,8 @@
       el.textContent = 'Hint: press row ' + (Math.floor(state.hint / N) + 1) + ', column ' + (state.hint % N + 1) + '.';
       return;
     }
-    el.textContent = state.moves ? lit() + ' lights still on.' : 'Turn all the lights off.';
+    const on = lit();
+    el.textContent = state.moves ? on + (on === 1 ? ' light still on.' : ' lights still on.') : 'Turn all the lights off.';
   }
 
   // ── Play ────────────────────────────────────────────────────────────────
@@ -143,7 +145,7 @@
   }
 
   function newPuzzle() {
-    begin(L.generate(N, L.LEVELS[state.level]).board);
+    begin(L.puzzle(N, state.level).board);
   }
 
   // ── Controls ────────────────────────────────────────────────────────────

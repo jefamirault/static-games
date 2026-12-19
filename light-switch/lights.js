@@ -11,7 +11,14 @@
 // elimination gives one solution; on 5×5 the system has rank 23, so 2 free
 // variables give 4 solutions, and we return the one with fewest presses.
 (function (root) {
+  // Presses that make a puzzle, and the fewest presses that must solve it.
+  // Random presses often partly cancel (5×5 has 4 solutions per board), so
+  // 15 presses alone gave Hard about the same fewest-press count as Medium
+  // (average 10.2 vs 9.6). Each level redraws until its minimum is met:
+  // that keeps Medium as it was (97% already pass) and makes every Hard
+  // puzzle need 13 to 15 presses (about 1 draw in 7 passes).
   const LEVELS = { easy: 5, medium: 10, hard: 15 };
+  const MIN_PAR = { easy: 5, medium: 8, hard: 13 };
 
   function neighbours(i, n) {
     const r = Math.floor(i / n);
@@ -44,6 +51,7 @@
   // of presses cancel out to a dark board; those are drawn again.
   function generate(n, count, random) {
     random = random || Math.random;
+    if (!(count >= 1)) throw new RangeError('generate needs at least one press');
     count = Math.min(count, n * n);
     for (;;) {
       const cells = [];
@@ -55,6 +63,18 @@
       const presses = cells.slice(0, count);
       const board = pressAll(Array(n * n).fill(0), presses, n);
       if (!isDark(board)) return { board: board, presses: presses };
+    }
+  }
+
+  // A puzzle for a level: generate() with the level's presses, drawn again
+  // until its fewest-press solution is at least the level's minimum.
+  // { board, presses, par }.
+  function puzzle(n, level, random) {
+    random = random || Math.random;
+    for (;;) {
+      const p = generate(n, LEVELS[level], random);
+      const par = solve(p.board, n).length;
+      if (par >= MIN_PAR[level]) return { board: p.board, presses: p.presses, par: par };
     }
   }
 
@@ -113,7 +133,7 @@
     return best;
   }
 
-  const api = { LEVELS: LEVELS, neighbours: neighbours, press: press, pressAll: pressAll,
+  const api = { LEVELS: LEVELS, MIN_PAR: MIN_PAR, puzzle: puzzle, neighbours: neighbours, press: press, pressAll: pressAll,
                 isDark: isDark, generate: generate, solve: solve };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LightSwitch = api;
