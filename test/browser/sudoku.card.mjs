@@ -26,4 +26,6 @@ export default async function (t) {
   const pick = empties.filter((_, k) => k % 3 === 2)[4];
   await t.ev(`document.querySelectorAll('.cell')[${pick}].click()`);
   await t.ev(`document.getElementById('status').textContent = ''`);
+  // The whole panel, number pad included, fits the 860px-tall shot at 88%.
+  await t.ev(`document.documentElement.style.zoom = '0.88'`);
 }

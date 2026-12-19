@@ -439,7 +439,7 @@
     if (e.repeat) return;
     if (/^[1-9]$/.test(k)) { e.preventDefault(); enter(Number(k)); }
     else if (k === '0' || k === 'Backspace' || k === 'Delete') { e.preventDefault(); erase(); }
-    else if (k === 'n' || k === 'N') { notesMode = !notesMode; render(); say(notesMode ? 'Notes on.' : 'Notes off.'); }
+    else if ((k === 'n' || k === 'N') && !game.done) { notesMode = !notesMode; render(); say(notesMode ? 'Notes on.' : 'Notes off.'); }
   });
 
   game = validGame(load('sudoku:game', null));

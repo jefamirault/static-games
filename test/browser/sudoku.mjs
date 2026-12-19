@@ -77,6 +77,8 @@ export default async function (t) {
   t.check('solved', (await status(t)).startsWith('Solved') && await t.ev(`document.getElementById('board').classList.contains('is-solved')`), await status(t));
   t.check('a hint means no best time', (await status(t)).includes('no best time'));
   t.check('pad locked after solving', await t.ev(`document.querySelector('.digit').disabled`));
+  await t.key('n');
+  t.check('N does nothing after solving', (await status(t)).startsWith('Solved') && await t.ev(`document.getElementById('notes').getAttribute('aria-pressed')`) === 'false');
 
   // Difficulty only applies to the next game.
   await t.click('[data-level="hard"]');
@@ -98,5 +100,11 @@ export default async function (t) {
     await t.viewport(w, 800, { mobile: true });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    // fitsWidth() compares with innerWidth, which mobile emulation can widen
+    // to fit overflowing content: check the real width too.
+    if (w === 320) {
+      const sw = await t.ev('document.documentElement.scrollWidth');
+      t.check('no horizontal overflow at 320px', sw <= 320, sw);
+    }
   }
 }
