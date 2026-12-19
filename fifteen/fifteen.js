@@ -99,7 +99,7 @@
     if (state.solved) {
       const span = document.createElement('span');
       span.className = 'is-win';
-      span.textContent = 'Solved in ' + state.moves + ' moves, ' + clock(state.elapsed) + '!';
+      span.textContent = 'Solved in ' + state.moves + (state.moves === 1 ? ' move, ' : ' moves, ') + clock(state.elapsed) + '!';
       el.appendChild(span);
       if (state.record.length) el.appendChild(document.createTextNode(' New best ' + state.record.join(' and ') + '.'));
       return;
@@ -133,8 +133,9 @@
     clearInterval(state.timer);
     const best = state.best[state.n] || {};
     state.record = [];
-    if (!best.moves || state.moves < best.moves) { best.moves = state.moves; state.record.push('moves'); }
-    if (!best.ms || state.elapsed < best.ms) { best.ms = state.elapsed; state.record.push('time'); }
+    if (best.moves == null || state.moves < best.moves) { best.moves = state.moves; state.record.push('moves'); }
+    // A best of 0 ms is real (a one-move solve within one timer tick).
+    if (best.ms == null || state.elapsed < best.ms) { best.ms = state.elapsed; state.record.push('time'); }
     state.best[state.n] = best;
     save();
   }

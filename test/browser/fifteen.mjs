@@ -93,6 +93,21 @@ export default async function (t) {
   await t.key('n');
   t.check('N reshuffles', await t.ev(text('moves')) === '0');
 
+  // Review items 2 and 4: a stored best of 0 ms stays best, and a one-move
+  // solve reads "1 move". The page's shuffle is swapped (as puzzle.js
+  // defines window.SlidingPuzzle) for one a single slide from solved.
+  const { result } = await t.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    Object.defineProperty(window, 'SlidingPuzzle', { configurable: true,
+      get() { return this.__sp; },
+      set(api) { api.shuffle = (n) => { const t = api.solved(n); t[n * n - 1] = t[n * n - 2]; t[n * n - 2] = 0; return t; }; this.__sp = api; } });` });
+  await t.ev(`localStorage.setItem('fifteen', JSON.stringify({ size: 4, best: { 4: { moves: 1, ms: 0 } } }))`);
+  await t.go(t.url());
+  await t.key('ArrowLeft');
+  const won = await t.ev(text('status'));
+  t.check('one-move solve: singular', won.startsWith('Solved in 1 move, '), won);
+  t.check('a 0 ms best is not beaten by a slower solve', !won.includes('New best') && await t.ev(text('best')) === '1 · 0:00', won);
+  await t.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: result.identifier });
+
   t.check('home link set from site.js', await t.ev(`document.querySelector('a[data-home]').getAttribute('href')`) !== '/');
   for (const w of [320, 390]) {
     await t.viewport(w, 800, { mobile: true });
