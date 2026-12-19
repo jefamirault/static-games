@@ -37,6 +37,22 @@ test('the first click is safe and opens an area, over many seeds and every level
   }
 });
 
+test('clicking a flagged square before the first open places no mines (review #1)', () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const random = M.seeded(seed);
+    const g = M.create('beginner');
+    M.toggleFlag(g, 40);
+    assert.deepEqual(M.reveal(g, 40, random), []);
+    assert.equal(g.started, false, 'still waiting for the first real open');
+    assert.ok(g.cells.every((c) => !c.mine));
+    // The real first open, anywhere else, is still safe and opens an area.
+    const opened = M.reveal(g, 1, random);
+    assert.equal(g.over, false, `seed ${seed}`);
+    assert.ok(opened.length > 1);
+    assert.equal(g.cells[1].count, 0);
+  }
+});
+
 test('the first click in a corner is safe too', () => {
   for (let seed = 1; seed <= 100; seed++) {
     const g = M.create('expert');
@@ -148,6 +164,21 @@ test('chording with a wrong flag loses', () => {
   M.chord(g, 4);
   assert.ok(g.over && !g.won);
   assert.equal(g.exploded, 0);
+});
+
+test('a chord that hits two mines keeps exploded on the first (review #7)', () => {
+  const g = board([
+    '*.*',
+    '...',
+    '...'
+  ]);
+  M.reveal(g, 1); // a 2
+  M.toggleFlag(g, 3);
+  M.toggleFlag(g, 4); // two wrong flags: the 2 looks satisfied
+  M.chord(g, 1);
+  assert.ok(g.over && !g.won);
+  assert.equal(g.exploded, 0, 'the first mine in neighbour order');
+  assert.equal(g.cells[2].open, false, 'nothing opens after the first mine');
 });
 
 test('chording a zero or a closed cell does nothing; act picks reveal or chord', () => {

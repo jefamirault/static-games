@@ -74,8 +74,12 @@
   }
 
   // ── Tiles ───────────────────────────────────────────────────────────────
-  const slots = boardEl.querySelector('.slots');
-  for (let i = 0; i < M.SIZE * M.SIZE; i++) slots.appendChild(document.createElement('span'));
+  const slots = $('grid');
+  for (let i = 0; i < M.SIZE * M.SIZE; i++) {
+    const span = document.createElement('span');
+    span.setAttribute('aria-hidden', 'true');
+    slots.appendChild(span);
+  }
 
   const els = new Map(); // tile id → element
   let ghosts = [];
@@ -152,7 +156,9 @@
       rows.push('Row ' + (r + 1) + ': ' + v.slice(r * M.SIZE, r * M.SIZE + M.SIZE)
         .map(function (x) { return x || 'empty'; }).join(', '));
     }
-    boardEl.setAttribute('aria-label', 'Board. ' + rows.join('. ') + '.');
+    // The label lives on the slots grid, not the whole board: role="img"
+    // would hide the overlay's buttons, which are inside the board too.
+    $('grid').setAttribute('aria-label', 'Board. ' + rows.join('. ') + '.');
   }
 
   function blocked() {
@@ -236,8 +242,11 @@
   boardEl.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || e.target.closest('button')) return;
     swipe = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    try { boardEl.setPointerCapture(e.pointerId); } catch (err) {}
   });
-  boardEl.addEventListener('pointerup', function (e) {
+  // On window, so a swipe released past the board's edge still counts
+  // (pointer capture alone isn't available for every pointer).
+  window.addEventListener('pointerup', function (e) {
     if (!swipe || e.pointerId !== swipe.id) return;
     const dx = e.clientX - swipe.x;
     const dy = e.clientY - swipe.y;

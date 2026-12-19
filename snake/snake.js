@@ -42,6 +42,7 @@
     best: Object.assign({ walls: 0, wrap: 0 }, load('snake:best')),
     game: null,
     phase: 'ready', // ready | running | paused | over
+    startBest: 0,   // the best score when this game began
     raf: 0,
     last: 0,
     acc: 0
@@ -202,7 +203,8 @@
       drawText();
     }
     if (r === 'die' || r === 'win') {
-      const best = g.score > 0 && g.score === state.best[mode()];
+      // Only beating the best that stood when this game began is news; a tie isn't.
+      const best = g.score > state.startBest;
       state.phase = 'over';
       drawText();
       announce((r === 'win' ? 'You filled the board! ' : 'Game over. ') + 'Score ' + g.score + '.' + (best ? ' New best!' : ''));
@@ -231,6 +233,7 @@
     cancelAnimationFrame(state.raf);
     state.raf = 0;
     state.game = S.newGame({ cols: COLS, rows: ROWS, wrap: state.wrap }, random);
+    state.startBest = state.best[mode()];
     state.phase = 'ready';
     drawText();
     draw();

@@ -71,6 +71,14 @@ export default async function (t) {
   await t.go(t.url('?seed=7'));
   t.check('best score persists', await t.ev(`document.getElementById('best').textContent`) === '1');
 
+  // Review #5: equalling the best is not a new best.
+  await t.ev(`(() => { const g = ${G}; const h = g.snake[0]; g.food = { x: h.x + 2, y: h.y }; })()`);
+  await t.key('ArrowRight'); // starts it, heading right toward the food and the wall
+  t.check('tie: scores 1 again', await until(t, `${G}.score === 1`, 2000));
+  t.check('tie: game ends at a wall', await until(t, `window.SnakePage.phase === 'over'`, 4000));
+  t.check('a tie with the best is not announced as a new best', (await t.ev(`document.getElementById('status').textContent`)) === 'Game over. Score 1.', await t.ev(`document.getElementById('status').textContent`));
+  await t.go(t.url('?seed=7'));
+
   // Wrap-around: drive right across the edge; also check the fixed timestep
   // (150 ms per move at score 0) over 1.5 s.
   await t.ev(`document.querySelector('[data-wrap=true]').click()`);
@@ -111,6 +119,7 @@ export default async function (t) {
     await t.viewport(w, 800, { mobile: true });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    if (w === 320) t.check('no page overflow at 320px: scrollWidth <= 320', await t.ev('document.documentElement.scrollWidth') <= 320, await t.ev('document.documentElement.scrollWidth'));
   }
   await t.viewport(390, 800, { mobile: true, scale: 2 });
   await t.go(t.url());

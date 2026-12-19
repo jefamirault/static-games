@@ -48,6 +48,7 @@ export default async function (t) {
 
   // Timed tries: keyboard, then mouse.
   const a = await timedTry(space, space, 200);
+  t.check('history count is singular after one try (review #6)', await t.ev(text('history-count')) === '(1 try)', await t.ev(text('history-count')));
   t.check('turns green after 1.5–5 s', a.green && a.wait >= 1500 && a.wait <= 5100, a.wait);
   t.check('keyboard try measured close to the real delay', a.ms >= 180 && a.ms <= 330, a.ms);
   const b = await timedTry(click, click, 300);
@@ -93,5 +94,6 @@ export default async function (t) {
     await t.viewport(w, 800, { mobile: true });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    if (w === 320) t.check('no page overflow at 320px: scrollWidth <= 320', await t.ev('document.documentElement.scrollWidth') <= 320, await t.ev('document.documentElement.scrollWidth'));
   }
 }

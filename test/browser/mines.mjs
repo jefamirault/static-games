@@ -29,6 +29,14 @@ export default async function (t) {
 
   t.check('Beginner: 81 squares, 10 mines left, time 0', await t.ev(`document.querySelectorAll('.cell').length`) === 81 && await t.ev(text('left')) === '10' && await t.ev(text('time')) === '0');
 
+  // Review #1: flag a square, then click it in Reveal mode, before any open:
+  // nothing is placed and the clock doesn't start.
+  await mouse(40, 'right');
+  await mouse(40);
+  await t.sleep(1100);
+  t.check('clicking a flag before the first open starts nothing', await t.ev(`${G}.started`) === false && await t.ev(text('time')) === '0' && await t.ev(`${G}.opened`) === 0);
+  await mouse(40, 'right');
+
   // First click: safe, opens an area, starts the timer.
   await mouse(40);
   t.check('first click is safe and opens an area', !(await t.ev(`${G}.over`)) && await t.ev(`${G}.opened`) > 1);
@@ -126,6 +134,7 @@ export default async function (t) {
       await t.go(t.url());
       await t.ev(`document.querySelector('[data-level=${level}]').click()`);
       t.check(`fits ${w}px (${level})`, await t.fitsWidth());
+      if (w === 320) t.check(`no page overflow at 320px (${level}): scrollWidth <= 320`, await t.ev('document.documentElement.scrollWidth') <= 320, await t.ev('document.documentElement.scrollWidth'));
     }
     t.check(`expert scrolls inside its panel at ${w}px`, await t.ev(`(() => { const w = document.querySelector('.board-wrap'); return w.scrollWidth > w.clientWidth; })()`));
     await t.ev(`document.querySelector('[data-level=beginner]').click()`);

@@ -1,7 +1,7 @@
 {
   "title": "Snake",
   "description": "Steer the snake to the food and keep growing without biting your own tail. Play with the arrow keys, WASD, the on-screen pad or a swipe; pick hard walls or wrap-around edges.\n\nEach bite speeds things up a little, and your best score is kept for each mode.",
-  "screenshotAlt": "A long green snake winding across a dark grid toward an orange dot of food, with the score 19 and best 34",
+  "screenshotAlt": "A long green snake winding across a dark grid toward an orange dot of food, with the score 27 and best 34",
   "accent": "snake",
   "category": "game"
 }

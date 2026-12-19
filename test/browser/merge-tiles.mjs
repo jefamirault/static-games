@@ -27,6 +27,8 @@ export default async function (t) {
   await t.ev('localStorage.clear()');
   await t.go(t.url('?seed=3'));
   t.check('a new game starts with two tiles', (await t.ev(board)).filter(Boolean).length === 2);
+  t.check('overlay buttons are not inside role="img" (review #2)', await t.ev(`document.querySelector('[role=img] button') === null && document.getElementById('overlay').closest('[role=img]') === null`));
+  t.check('the board grid carries the description', (await t.ev(`document.getElementById('grid').getAttribute('aria-label')`)).startsWith('Board. Row 1:'));
 
   // Keyboard move and merge.
   await setBoard([2, 2, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
@@ -49,6 +51,17 @@ export default async function (t) {
   await t.sleep(250);
   b = await t.ev(board);
   t.check('swipe right merges toward the right', b[2] === 4 && b[3] === 8, b.join());
+  // Review #3: a swipe released outside the board still moves.
+  await t.ev(`(() => {
+    const b = document.getElementById('board').getBoundingClientRect();
+    const o = (x, y) => ({ clientX: x, clientY: y, pointerId: 4, pointerType: 'touch', button: 0, bubbles: true });
+    document.getElementById('board').dispatchEvent(new PointerEvent('pointerdown', o(b.left + b.width / 2, b.top + b.height / 2)));
+    document.body.dispatchEvent(new PointerEvent('pointerup', o(b.left + b.width / 2, b.bottom + 120)));
+  })()`);
+  await t.sleep(250);
+  const down = await t.ev(board);
+  t.check('a swipe released past the board edge still counts', down[14] === 4 && down[15] === 8, down.join());
+  b = down;
   await swipe(10, 8);
   await t.sleep(200);
   t.check('a short drag is not a move', (await t.ev(board)).join() === b.join());
@@ -104,5 +117,6 @@ export default async function (t) {
     await t.viewport(w, 800, { mobile: true });
     await t.go(t.url());
     t.check(`fits ${w}px`, await t.fitsWidth());
+    if (w === 320) t.check('no page overflow at 320px: scrollWidth <= 320', await t.ev('document.documentElement.scrollWidth') <= 320, await t.ev('document.documentElement.scrollWidth'));
   }
 }

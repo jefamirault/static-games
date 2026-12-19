@@ -124,7 +124,7 @@
       bin.append(count, bar, label);
       el.appendChild(bin);
     });
-    $('history-count').textContent = history.times.length ? '(' + history.times.length + ' tries)' : '';
+    $('history-count').textContent = history.times.length ? '(' + history.times.length + (history.times.length === 1 ? ' try)' : ' tries)') : '';
     el.setAttribute('aria-label', history.times.length
       ? 'Tries by time: ' + bins.map(function (b) { return b.label + ' ms: ' + b.count; }).join(', ')
       : 'No tries yet');

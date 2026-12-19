@@ -94,9 +94,11 @@
   // ends the game.
   function reveal(game, i, random) {
     if (game.over || i < 0 || i >= game.cells.length) return [];
-    if (!game.started) placeMines(game, i, random);
     const cell = game.cells[i];
+    // A flagged square isn't opened, so it must not trigger mine placement
+    // either: the first real open is the one that has to be safe.
     if (cell.open || cell.flag) return [];
+    if (!game.started) placeMines(game, i, random);
     if (cell.mine) { lose(game, i); return [i]; }
     const opened = [];
     const stack = [i];
@@ -140,7 +142,8 @@
       const n = around[k];
       const nc = game.cells[n];
       if (nc.open || nc.flag) continue;
-      if (nc.mine) { lose(game, n); opened.push(n); continue; }
+      // The first mine hit ends it: `exploded` stays on that one.
+      if (nc.mine) { lose(game, n); opened.push(n); break; }
       opened = opened.concat(reveal(game, n));
     }
     return opened;
