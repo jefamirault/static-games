@@ -69,6 +69,36 @@ export default async function (t) {
   await t.go(t.url());
   t.check('options and record persist', await t.ev(`document.querySelector('[data-variant=big]').getAttribute('aria-pressed') + document.querySelector('[data-repeats=false]').getAttribute('aria-pressed') + document.getElementById('stat-won').textContent`) === 'truetrue1');
 
+  // Review item 1: Enter checks the guess after a real mouse click on an
+  // option pill, and after filling the row from a focused palette button.
+  // (The page is on 5 pegs here: the 4-peg pill goes first.)
+  for (const pill of ['#variant button[data-variant="classic"]', '#repeats button[data-repeats="true"]']) {
+    await t.click(pill);
+    for (const k of ['1', '2', '3', '4']) await t.key(k);
+    await t.key('Enter');
+    t.check(`Enter checks after clicking ${pill}`, await t.ev(`document.querySelectorAll('.guess')[1].classList.contains('is-current')`) && await t.ev(rowPegs(0)) === '1234');
+    await t.key('n');
+  }
+  await t.ev(`document.querySelector('#palette button[data-color="2"]').focus()`);
+  for (let k = 0; k < 4; k++) await t.key('Enter');
+  t.check('Enter on a focused palette button places pegs', await t.ev(rowPegs(0)) === '3333');
+  await t.key('Enter');
+  t.check('then Enter checks the guess', await t.ev(`document.querySelectorAll('.guess')[1].classList.contains('is-current')`));
+  // This headless Chrome moves focus to <body> when the focused button
+  // disables itself, but other browsers keep it on the disabled button. Put
+  // activeElement there by hand and send Enter straight to the handler.
+  for (const k of ['4', '4', '4', '4']) await t.key(k);
+  await t.ev(`(() => {
+    const b = document.querySelector('#palette button[data-color="3"]');
+    Object.defineProperty(document, 'activeElement', { configurable: true, get: () => b });
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    delete document.activeElement;
+  })()`);
+  t.check('Enter checks the guess with focus left on a disabled palette button', await t.ev(`document.querySelectorAll('.guess')[2].classList.contains('is-current')`) && await t.ev(rowPegs(1)) === '4444');
+  // Item 5: only placed pegs show the remove pointer.
+  await t.key('1');
+  t.check('empty slots in the current row have no pointer', await t.ev(`getComputedStyle(document.querySelector('.guess.is-current .peg:not([data-color])')).cursor`) !== 'pointer' && await t.ev(`getComputedStyle(document.querySelector('.guess.is-current .peg[data-color]')).cursor`) === 'pointer');
+
   t.check('home link set from site.js', await t.ev(`document.querySelector('a[data-home]').getAttribute('href')`) !== '/');
   for (const w of [320, 390]) {
     await t.viewport(w, 800, { mobile: true });

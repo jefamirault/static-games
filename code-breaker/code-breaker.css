@@ -107,7 +107,7 @@
 .guess.is-current { background: var(--panel-raised); }
 .guess.is-current .peg:not([data-color]) { background: rgba(0, 0, 0, 0.3); }
 .guess.is-future .peg { opacity: 0.45; }
-.guess.is-current .peg { cursor: pointer; }
+.guess.is-current .peg[data-color] { cursor: pointer; }
 
 /* Feedback pins, two rows: solid = exact, ring = right color elsewhere. */
 .pins {

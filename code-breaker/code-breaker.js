@@ -253,8 +253,11 @@
     });
   });
 
-  ['undo', 'check', 'new-game'].forEach(function (id) {
-    $(id).addEventListener('mousedown', function (e) { e.preventDefault(); });
+  // None of the buttons keeps focus after a mouse click, so Enter goes on
+  // checking the guess (the option pills included: they're clicked
+  // mid-game too).
+  document.querySelectorAll('#undo, #check, #new-game, #variant button, #repeats button').forEach(function (b) {
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
   });
   $('undo').addEventListener('click', function () { removeAt(state.current.length - 1); });
   $('check').addEventListener('click', check);
@@ -264,7 +267,11 @@
   // a focused button are left to the button.
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const onButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
+    // A disabled button can't act on Enter, but Chrome leaves focus on it
+    // (a palette button disables itself when its press fills the row), so
+    // it doesn't count as a focused button.
+    const active = document.activeElement;
+    const onButton = active && active.tagName === 'BUTTON' && !active.disabled;
     if (/^[1-8]$/.test(e.key) && !e.repeat) {
       add(Number(e.key) - 1);
     } else if (e.key === 'Backspace') {
