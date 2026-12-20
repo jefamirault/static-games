@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four in a Row</title>
+  <meta name="description" content="Drop discs and line up four before your opponent: play the computer (easy, medium or hard) or a friend on the same screen.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="four-in-a-row.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Four in a Row</h1>
+  <p class="tool-lede">Drop discs into the columns and line up four: across, up and down, or on a diagonal. Play the computer, or pass the screen to a friend. Who goes first alternates every game.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Opponent" id="mode">
+        <button type="button" data-mode="computer">vs Computer</button>
+        <button type="button" data-mode="friend">2 Players</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Difficulty" id="level">
+        <button type="button" data-level="easy">Easy</button>
+        <button type="button" data-level="medium">Medium</button>
+        <button type="button" data-level="hard">Hard</button>
+      </div>
+    </div>
+
+    <dl class="score" aria-label="Score">
+      <div class="score-x"><dt><span class="swatch" aria-hidden="true"></span><span id="label-x">You</span></dt><dd id="score-x">0</dd></div>
+      <div class="score-draw"><dt>Draws</dt><dd id="score-draw">0</dd></div>
+      <div class="score-o"><dt><span class="swatch" aria-hidden="true"></span><span id="label-o">Computer</span></dt><dd id="score-o">0</dd></div>
+    </dl>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="c4-board" id="board" role="group" aria-label="Board, 7 columns"></div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="reset-score">Reset score</button>
+      <button type="button" class="btn btn--primary" id="new-game">New game</button>
+    </div>
+  </div>
+
+  <p class="keys">Click a column, or press <kbd>1</kbd>–<kbd>7</kbd> &nbsp; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> then <kbd>Enter</kbd> &nbsp; <kbd>N</kbd> new game</p>
+</div>
+
+<script src="site.js"></script>
+<script src="board.js"></script>
+<script src="four-in-a-row.js"></script>
+</body>
+</html>

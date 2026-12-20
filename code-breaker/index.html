@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Breaker</title>
+  <meta name="description" content="Crack a hidden code of colored pegs in ten guesses, using the clues each guess earns.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="code-breaker.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Code Breaker</h1>
+  <p class="tool-lede">Crack the hidden code in ten guesses. After each guess, a solid pin means a peg is the right color in the right place, and a ring means a right color in the wrong place. Every color also carries a number.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Code size" id="variant">
+        <button type="button" data-variant="classic">4 pegs · 6 colors</button>
+        <button type="button" data-variant="big">5 pegs · 8 colors</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Repeated colors" id="repeats">
+        <button type="button" data-repeats="true">Repeats</button>
+        <button type="button" data-repeats="false">No repeats</button>
+      </div>
+    </div>
+
+    <dl class="score" aria-label="Record">
+      <div><dt>Played</dt><dd id="stat-played">0</dd></div>
+      <div><dt>Cracked</dt><dd id="stat-won">0</dd></div>
+      <div><dt>Best</dt><dd id="stat-best">–</dd></div>
+    </dl>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="secret" id="secret" aria-label="Hidden code"></div>
+    <ol class="guesses" id="guesses" aria-label="Guesses"></ol>
+
+    <div class="palette" id="palette" role="group" aria-label="Colors"></div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="undo">Delete</button>
+      <button type="button" class="btn btn--primary" id="check">Check</button>
+    </div>
+    <div class="controls controls--secondary">
+      <button type="button" class="btn" id="new-game">New game</button>
+    </div>
+  </div>
+
+  <p class="keys"><kbd>1</kbd>–<kbd>6</kbd> place a color &nbsp; <kbd>Backspace</kbd> delete &nbsp; <kbd>Enter</kbd> check &nbsp; <kbd>N</kbd> new game</p>
+</div>
+
+<script src="site.js"></script>
+<script src="code.js"></script>
+<script src="code-breaker.js"></script>
+</body>
+</html>

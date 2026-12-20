@@ -1,0 +1,84 @@
+:root { --gap: 8px; }
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75em;
+}
+
+.score {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    margin: 1.5em 0 0;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.score div { margin: 0; }
+.score dt { font-size: 0.8em; color: var(--panel-muted); }
+.score dd { margin: 0.1em 0 0; font-size: 1.8em; font-variant-numeric: tabular-nums; }
+.score dd.best { font-size: 1em; line-height: 1.8; }
+
+.status .is-win { color: var(--green-light); }
+
+/* Tiles are absolutely placed by --x/--y (column/row), so a move is a
+   transform transition and the DOM order (by tile number) never changes:
+   focus stays on the tile you moved. */
+.tray {
+    --n: 4;
+    position: relative;
+    width: min(100%, 22em);
+    aspect-ratio: 1;
+    margin: 0 auto 1.5em;
+    padding: var(--gap);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+.tile {
+    position: absolute;
+    top: var(--gap);
+    left: var(--gap);
+    width: calc((100% - (var(--n) + 1) * var(--gap)) / var(--n));
+    height: calc((100% - (var(--n) + 1) * var(--gap)) / var(--n));
+    transform: translate(calc(var(--x) * (100% + var(--gap))), calc(var(--y) * (100% + var(--gap))));
+    transition: transform 120ms ease-out, background 200ms ease-out;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--panel-raised);
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+    color: var(--panel-ink);
+    font-family: var(--mono);
+    font-size: clamp(1.2rem, 7vw, 2rem);
+    cursor: pointer;
+}
+
+.tray[data-n="3"] .tile { font-size: clamp(1.6rem, 9vw, 2.6rem); }
+
+.tile.is-movable:hover { background: #454c63; }
+
+/* A tile already in its home cell is marked, so progress shows at a glance. */
+.tile.is-home { color: var(--green-light); }
+
+.tile:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 2px;
+}
+
+.tray.is-solved .tile { background: color-mix(in srgb, var(--green-light) 22%, var(--panel-raised)); color: var(--panel-ink); }
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75em;
+}
+
+@media (max-width: 400px) {
+    :root { --gap: 6px; }
+    .panel { padding: 1.25em 0.75em; }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sliding Fifteen</title>
+  <meta name="description" content="The 4×4 sliding tile puzzle (or the 3×3 Eight): slide the tiles back into order in as few moves and as little time as you can.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="fifteen.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Sliding Fifteen</h1>
+  <p class="tool-lede">Slide the tiles back into order, 1 to 15 with the gap last. Click a tile in line with the gap to slide it (and any tiles between) into the gap. Every shuffle can be solved.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Board size" id="size">
+        <button type="button" data-size="4">4×4 Fifteen</button>
+        <button type="button" data-size="3">3×3 Eight</button>
+      </div>
+    </div>
+
+    <dl class="score" aria-label="Progress">
+      <div><dt>Moves</dt><dd id="moves">0</dd></div>
+      <div><dt>Time</dt><dd id="time">0:00</dd></div>
+      <div><dt>Best</dt><dd id="best" class="best">–</dd></div>
+    </dl>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="tray" id="board" role="group" aria-label="Puzzle"></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn--primary" id="new-game">Shuffle</button>
+    </div>
+  </div>
+
+  <p class="keys">Click a tile, or use <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> to slide a tile into the gap &nbsp; <kbd>N</kbd> shuffle</p>
+</div>
+
+<script src="site.js"></script>
+<script src="puzzle.js"></script>
+<script src="fifteen.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Switch</title>
+  <meta name="description" content="A 5×5 switch puzzle: every press flips a light and its neighbours. Turn them all off in as few presses as you can.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="light-switch.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Light Switch</h1>
+  <p class="tool-lede">Turn every light off. Pressing a square flips it and the squares above, below and beside it. Every puzzle can be solved, and a hint shows one press from a real solution.</p>
+
+  <div class="panel">
+    <div class="options">
+      <div class="segmented" role="group" aria-label="Difficulty" id="level">
+        <button type="button" data-level="easy">Easy</button>
+        <button type="button" data-level="medium">Medium</button>
+        <button type="button" data-level="hard">Hard</button>
+      </div>
+    </div>
+
+    <dl class="score" aria-label="Moves">
+      <div><dt>Moves</dt><dd id="moves">0</dd></div>
+      <div><dt>Lit</dt><dd id="lit">0</dd></div>
+      <div><dt id="best-label">Best (Medium)</dt><dd id="best">–</dd></div>
+    </dl>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="grid-board lights" id="board" role="group" aria-label="Lights, 5 by 5"></div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="hint">Hint</button>
+      <button type="button" class="btn" id="restart">Restart</button>
+      <button type="button" class="btn btn--primary" id="new-game">New puzzle</button>
+    </div>
+  </div>
+
+  <p class="keys">Click a square, or <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> then <kbd>Space</kbd> &nbsp; <kbd>H</kbd> hint &nbsp; <kbd>N</kbd> new puzzle</p>
+</div>
+
+<script src="site.js"></script>
+<script src="lights.js"></script>
+<script src="light-switch.js"></script>
+</body>
+</html>
