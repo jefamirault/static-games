@@ -1,0 +1,7 @@
+{
+  "title": "Hangman",
+  "description": "Guess the word one letter at a time before the last of six balloons pops. Over 400 family-friendly words in ten categories, shown as a hint, with no repeats until you've seen them all. Your streak is kept between visits.",
+  "screenshotAlt": "A Hangman game in progress: the category is Animals, three letters are found, and two of the six balloons have popped",
+  "accent": "hangman",
+  "category": "game"
+}

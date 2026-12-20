@@ -1,0 +1,67 @@
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4em;
+    margin-bottom: 1em;
+}
+
+.world {
+    display: block;
+    width: 100%;
+    aspect-ratio: 200 / 120;
+    border-radius: 8px;
+    background: #1f2331;
+    cursor: crosshair;
+    touch-action: none; /* a drag draws instead of scrolling the page */
+}
+
+.counters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+    margin: 1em 0;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.counters div { margin: 0; }
+.counters dt { font-size: 0.8em; color: var(--panel-muted); }
+.counters dd { margin: 0.1em 0 0; font-size: 1.5em; font-variant-numeric: tabular-nums; }
+#population { color: var(--green-light); }
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6em;
+}
+
+.controls .btn { min-width: 5.5em; }
+
+.settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1em 2em;
+    margin-top: 1.25em;
+}
+
+.speed { min-width: 12em; }
+.speed b { color: var(--panel-ink); font-family: var(--mono); font-weight: 400; }
+
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.9em;
+    color: var(--panel-muted);
+    cursor: pointer;
+}
+
+@media (max-width: 400px) {
+    .tool-page { padding-left: 0.75em; padding-right: 0.75em; }
+    .panel { padding: 1.25em 0.75em; }
+    .controls .btn { min-width: 0; padding: 0.6em 0.9em; }
+}

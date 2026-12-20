@@ -1,0 +1,140 @@
+.options {
+    display: flex;
+    justify-content: center;
+}
+
+.live {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5em;
+    margin: 1.25em 0 0.75em;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.live div { margin: 0; }
+.live dt { font-size: 0.8em; color: var(--panel-muted); }
+.live dd { margin: 0.1em 0 0; font-size: 1.8em; font-variant-numeric: tabular-nums; }
+#wpm { color: var(--green-light); }
+
+.touch-note {
+    display: none;
+    margin: 0 0 0.75em;
+    font-size: 0.85em;
+    color: var(--panel-muted);
+    text-align: center;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .touch-note { display: block; }
+}
+
+/* The passage, with the real (transparent) input laid over it, so a tap on
+   the text focuses the input and opens a phone keyboard. */
+.typing-box {
+    position: relative;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.75em 1em;
+    border: 1px solid transparent;
+    cursor: text;
+}
+
+.typing-box.is-focused { border-color: rgba(168, 217, 138, 0.5); }
+
+.text {
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    line-height: 1.9;
+    height: calc(1.9em * 4);
+    overflow: hidden;
+    color: var(--panel-muted);
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.text span { border-radius: 2px; }
+.text .is-ok { color: var(--panel-ink); }
+.text .is-bad { color: #2c1a1a; background: var(--danger); }
+.text .is-current { box-shadow: inset 2px 0 0 var(--green-light); }
+.typing-box:not(.is-focused) .text .is-current { box-shadow: inset 2px 0 0 var(--panel-muted); }
+
+.typing-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border: 0;
+    padding: 0;
+    font-size: 16px; /* below 16px, iOS zooms the page on focus */
+    color: transparent;
+    caret-color: transparent;
+    background: transparent;
+    cursor: text;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+}
+
+.history {
+    margin-top: 1.5em;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1em;
+}
+
+.history-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 0.5em;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 1em;
+    color: var(--panel-ink);
+}
+
+.best { font-size: 0.85em; color: var(--panel-muted); }
+.best strong { color: var(--green-light); font-weight: 700; }
+
+.history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 0.85em;
+}
+
+.history-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3em 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--panel-muted);
+}
+
+.history-list strong { color: var(--panel-ink); font-weight: 400; }
+.history-list .empty { justify-content: center; }
+
+.link-button {
+    margin-top: 0.75em;
+    font: inherit;
+    font-size: 0.8em;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--panel-muted);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.link-button:focus-visible { outline: 2px solid var(--green-light); outline-offset: 2px; }
+
+@media (max-width: 400px) {
+    .tool-page { padding-left: 0.75em; padding-right: 0.75em; }
+    .panel { padding: 1.25em 0.85em; }
+    .text { font-size: 1rem; }
+    .live dd { font-size: 1.4em; }
+}
