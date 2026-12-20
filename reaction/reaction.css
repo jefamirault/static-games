@@ -1,0 +1,153 @@
+/* The stage is the whole target: one big button whose color is the signal. */
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    width: 100%;
+    min-height: 15em;
+    padding: 1.5em 1em;
+    border: 0;
+    border-radius: 12px;
+    background: var(--panel-raised);
+    color: var(--panel-ink);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.stage:focus-visible {
+    outline: 3px solid var(--green-light);
+    outline-offset: 3px;
+}
+
+.stage-big {
+    font-family: var(--mono);
+    font-size: clamp(1.6rem, 7vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.stage-small {
+    font-size: 0.95em;
+    color: inherit;
+    opacity: 0.8;
+}
+
+/* The colors change instantly (no transition): the switch to green is the
+   moment being measured. */
+.stage[data-phase="waiting"] { background: #7a2f3b; }
+.stage[data-phase="go"] { background: #3fbf5f; color: #0f2414; }
+.stage[data-phase="early"] { background: var(--warn); color: #2e2210; }
+.stage[data-phase="result"],
+.stage[data-phase="done"] { background: #34506a; }
+
+/* The five tries of this round. */
+.round {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4em;
+    margin: 1.25em 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    text-align: center;
+}
+
+.round li {
+    padding: 0.5em 0.2em;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--panel-muted);
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+}
+
+.round li.is-done { color: var(--panel-ink); }
+.round li.is-best { color: var(--green-light); }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    margin: 1.25em 0 0;
+    text-align: center;
+    font-family: var(--mono);
+}
+
+.stats div { margin: 0; }
+.stats dt { font-size: 0.8em; color: var(--panel-muted); }
+.stats dd { margin: 0.1em 0 0; font-size: 1.5em; font-variant-numeric: tabular-nums; }
+#avg { color: var(--panel-ink); }
+#best { color: var(--green-light); }
+#best-round { color: var(--warn); }
+
+.history-title {
+    margin: 1.75em 0 0.75em;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.95em;
+    color: var(--panel-ink);
+}
+
+/* Bars grow from the bottom; the label row sits under them. */
+.histogram {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.35em;
+    align-items: end;
+    height: 8em;
+    margin-bottom: 2.2em;
+}
+
+.histogram .bin {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.histogram .bar {
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: var(--green-light);
+    opacity: 0.85;
+}
+
+.histogram .bin.is-last-round .bar { background: var(--warn); }
+
+.histogram .count,
+.histogram .label {
+    font-family: var(--mono);
+    font-size: 0.7em;
+    text-align: center;
+    color: var(--panel-muted);
+}
+
+.histogram .count { margin-bottom: 0.2em; }
+
+.histogram .label {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 0.4em;
+    white-space: nowrap;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 420px) {
+    .panel { padding: 1.1em; }
+    .stats dd { font-size: 1.2em; }
+    .round li { font-size: 0.8em; }
+    .histogram .label { font-size: 0.6em; }
+}

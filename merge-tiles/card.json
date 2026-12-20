@@ -1,0 +1,7 @@
+{
+  "title": "Merge Tiles",
+  "description": "Slide the whole board at once: two equal tiles that meet merge into their sum. Build a 2048 tile to win, then keep going if you like.\n\nArrow keys, WASD or swipes, one undo, and your game and best score are kept between visits.",
+  "screenshotAlt": "A 4 by 4 Merge Tiles board mid-game, with tiles from 2 up to 512 in colors running from slate to gold, score above 5000",
+  "accent": "merge-tiles",
+  "category": "game"
+}

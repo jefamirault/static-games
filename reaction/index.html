@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaction Time</title>
+  <meta name="description" content="How fast are you? Wait for green, then click, tap or press Space. Five tries a round, with your average, best and history.">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="reaction.css">
+</head>
+<body>
+<div class="tool-page">
+  <nav class="tool-nav" aria-label="Site">
+    <a href="/" data-home>&larr; All apps</a>
+  </nav>
+
+  <h1 class="tool-title">Reaction Time</h1>
+  <p class="tool-lede">Wait for the screen to turn green, then click, tap or press Space as fast as you can. Go early and that try doesn't count. Five tries make a round.</p>
+
+  <div class="panel">
+    <button type="button" class="stage" id="stage" data-phase="idle">
+      <span class="stage-big" id="stage-big"></span>
+      <span class="stage-small" id="stage-small"></span>
+    </button>
+
+    <p class="status visually-hidden" id="status" aria-live="polite"></p>
+
+    <ol class="round" id="round" aria-label="This round"></ol>
+
+    <dl class="stats" aria-label="Results">
+      <div><dt>Round average</dt><dd id="avg">–</dd></div>
+      <div><dt>Best try</dt><dd id="best">–</dd></div>
+      <div><dt>Best round</dt><dd id="best-round">–</dd></div>
+    </dl>
+
+    <h2 class="history-title">Your history <span class="muted" id="history-count"></span></h2>
+    <div class="histogram" id="histogram" role="img"></div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="clear">Clear history</button>
+    </div>
+  </div>
+
+  <p class="keys"><kbd>Space</kbd> or <kbd>Enter</kbd> works like a click anywhere on the page.</p>
+</div>
+
+<script src="site.js"></script>
+<script src="game.js"></script>
+<script src="reaction.js"></script>
+</body>
+</html>
